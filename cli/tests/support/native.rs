@@ -187,7 +187,6 @@ fn native_readme_preview_from_clean_clone() {
         "pipe = true\nheadless = true\nidentity = \"\"\nsites = []\nidle_quit = 0\n",
     )
     .unwrap();
-    site.run(site.command("bu").arg("start"));
     site.run(site.command("bu").args([
         "run",
         r#"page = await tabs.open('about:blank');
