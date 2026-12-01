@@ -35,6 +35,7 @@ themes:
     desc: Recursive Self-Improving Agent Team for Scientific Discovery
     items:
       - { label: SciencePal 2.0, venue: Production Science Agents, url: "https://sciencepal.ai" }
+      - { label: Sci-MMR, venue: AAAI 2027, key: li2027scimmr }
   - title: Trustworthy AI
     desc: Reinforcement Learning for Agent Safety
     items:
