@@ -63,7 +63,7 @@ impl Site {
             .env("TMPDIR", self.repo.root.join(".git/tmp"))
             .env("LANG", "C")
             .env("LC_ALL", "C")
-            .env("BU_HOME", self.repo.root.join(".git/bu"))
+            .env("BU_HOME", bu_home(&self.repo.root))
             .env("BU_PROFILE", "")
             .env("BU_AGENT", "homepage-e2e")
             .env("BU_EXIT_WITH", std::process::id().to_string())
@@ -113,12 +113,24 @@ impl Site {
     }
 }
 
+fn bu_home(root: &Path) -> PathBuf {
+    let cache = std::env::var_os("CC_CACHE_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap()).join(".cache/cc"));
+    let session = std::env::var("CLAUDE_CODE_SESSION_ID").unwrap_or_else(|_| "local".into());
+    cache
+        .join("session")
+        .join(session)
+        .join("bu")
+        .join(root.file_name().unwrap())
+}
+
 pub(super) fn stop_browser(root: &Path) {
-    let home = root.join(".git/bu");
+    let home = bu_home(root);
     if home.join("daemon.sock").exists() {
         let mut child = Command::new("bu")
             .arg("stop")
-            .env("BU_HOME", home)
+            .env("BU_HOME", &home)
             .env("BU_PROFILE", "")
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -126,6 +138,7 @@ pub(super) fn stop_browser(root: &Path) {
             .unwrap();
         let _ = child.wait();
     }
+    let _ = fs::remove_dir_all(home);
 }
 
 fn preview_command(root: &Path) -> String {
@@ -180,7 +193,7 @@ fn native_readme_preview_from_clean_clone() {
         .filter(|line| line.starts_with('n'))
         .collect();
     assert_eq!(addresses, ["n127.0.0.1:4000"]);
-    let bu = site.repo.root.join(".git/bu");
+    let bu = bu_home(&site.repo.root);
     fs::create_dir_all(&bu).unwrap();
     fs::write(
         bu.join("config.toml"),
