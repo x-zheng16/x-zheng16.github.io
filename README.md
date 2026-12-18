@@ -46,6 +46,15 @@ Omit `--no-push` to publish. The helper asks for confirmation before replacing
 the deployment branch and force-pushing it to `origin`. Set `HOMEPAGE_BIN` to
 use a separately installed helper. See `bin/deploy --help` for options.
 
+## Layout
+
+- `_bibliography/papers.bib`: publications, generated from a separate profile record, so it is not edited by hand.
+- `_data/`, `_news/`, `_pages/`: home page sections, news items and pages.
+- `assets/`, `_includes/`, `_layouts/`, `_sass/`: styles, scripts and templates.
+- `bin/`: local preview and deployment commands.
+- `cli/`: the Rust deployment helper and its end-to-end tests.
+- `.submit-scenarios`: names of the test scenarios in `cli/tests`.
+
 ## Tests
 
 Install the dependencies above and bu
