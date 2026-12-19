@@ -197,7 +197,7 @@ fn native_readme_preview_from_clean_clone() {
     fs::create_dir_all(&bu).unwrap();
     fs::write(
         bu.join("config.toml"),
-        "pipe = true\nheadless = true\nidentity = \"\"\nsites = []\nidle_quit = 0\n",
+        "pipe = true\nheadless = true\nidentity = \"\"\nsite_packs = []\nidle_quit = 0\n",
     )
     .unwrap();
     site.run(site.command("bu").args([
