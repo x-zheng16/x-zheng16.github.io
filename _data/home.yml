@@ -59,7 +59,8 @@ themes:
     desc: Safety of Self-Improving Agents
     items:
       - { label: Practice Makes Unsafe, venue: arXiv preprint, key: mao2026practice }
-      - { label: Agent Hacks Agent, venue: arXiv preprint, key: mao2026agenthacks }
+      - { label: Agent Hacks Agents, venue: ICLR 2027, key: mao2026agenthacks }
+      - { label: "You’re Right, Let Me Fix It", venue: ICLR 2027, key: mao2026falsely }
 
 # Leave openings_html empty to hide the Openings row.
 openings_html: >-
